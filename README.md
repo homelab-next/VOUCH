@@ -40,24 +40,28 @@ not `revoked = true`, registered to the statement's `principal`, of scheme `ssh-
 
 ## How a person registers a key
 
-Make the key pair away from the machine where a model works. With a hardware key that needs a touch:
+No hardware key is needed. Make an ordinary ed25519 key pair, with a passphrase, as the OWNING account (the second account that owns HUB's adapter table
+and key register), so its private half is a file the account that runs HUB and its models cannot read:
 
-    ssh-keygen -t ed25519-sk -f KEYFILE
+    ssh-keygen -t ed25519 -f KEYFILE
 
-Take the public half as one line (type and base64, no comment) and add it to HUB's register, the file named by `--keys` (`hub-keys/1`), with the account that owns it:
+Keep `KEYFILE` readable by the owning account only (mode 600 in a folder the hub's account cannot enter), or on another machine, and never load it into an
+ssh-agent the hub's account can reach. Take the public half as one line (type and base64, no comment) and add it to HUB's register, the file named by
+`--keys` (`hub-keys/1`), with the owning account:
 
     [[key]]
     id = "KEY-0001"
     principal = "person:owner"
     scheme = "ssh-sig"
-    public = "sk-ssh-ed25519@openssh.com AAAA...the second field of KEYFILE.pub..."
+    public = "ssh-ed25519 AAAA...the second field of KEYFILE.pub..."
 
-A key made with `-t ed25519` works the same way (`ssh-ed25519 AAAA...`) but a key file a model can read proves nothing.
+A hardware key (`-t ed25519-sk`, `sk-ssh-ed25519@openssh.com AAAA...`) works the same way and also asks for a touch, if you have one. Either way, a key
+file the hub's account can read proves nothing.
 
 ## How a person signs
 
 HUB prints the statement (`hub exec statement CASE RECORD-ID --key KEY-0001 --keys REGISTER`). Save its six lines as `statement.txt`, read the lines above it, then sign
-with the namespace `hub-decision` (this asks for a touch with a hardware key):
+as the owning account, with the namespace `hub-decision` (it asks for the passphrase):
 
     ssh-keygen -Y sign -f KEYFILE -n hub-decision statement.txt
 
