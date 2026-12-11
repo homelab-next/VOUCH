@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vouch"
+version = "0.1.0"
+description = "Signature verifier (ssh-keygen -Y verify) for the hub's part 19: an adapter of kind verify"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+vouch = "vouch.cli:main"
+
+[tool.setuptools]
+packages = ["vouch"]
