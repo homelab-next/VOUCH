@@ -68,11 +68,13 @@ the armour words on one line):
 
 ## How HUB lists it
 
-In the table of adapters (`--adapters FILE`), owner-only (HUB refuses a real adapter where its own account can write the table, the register or the verifier's program):
+In the table of adapters (`--adapters FILE`), owner-only (HUB refuses a real adapter where its own account can write the table, the register, or any file or folder the verifier's command names):
 
     [verify.vouch]
-    command = ["python3", "/path/to/VOUCH/bin/vouch"]
+    command = ["/usr/bin/python3", "/path/to/VOUCH/bin/vouch"]
     seconds = 30
+
+HUB now checks every path the command names, and refuses a program or script that is not an absolute path (a bare `python3` is looked up on a PATH that may not be yours) or one that this account, or a folder above it, can write; the verifier also runs with a fixed environment (`PATH=/usr/bin:/bin`, no `PYTHONPATH`).
 
 The name must be `vouch`, since `describe` says so. Then, in HUB: `hub exec proof CASE RECORD-ID --key KEY-0001 --keys REGISTER --signature signature-line --made-at TIME`,
 and `hub exec run ... --adapters TABLE --keys REGISTER`.

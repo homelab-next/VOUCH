@@ -1,7 +1,7 @@
 """End to end with HUB, when HUB is beside this repository (skipped otherwise): VOUCH is listed as the REAL verifier of a temp table, and a signed person's go gives go while
 an unsigned one asks. HUB is only read: its example case and adapter are copied into this test's temp folder, and HUB runs from its folder as `python3 -m hublib`.
 
-HUB refuses a real adapter where the account running it can write the table, the register or the verifier (`proving.can_write`, part 19 E2r). The test makes those files and their
+HUB refuses a real adapter where the account running it can write the table, the register or any path the verifier's command names, which must be absolute (`proving.can_write`, part 19 E2r). The test makes those files and their
 folders read-only for this account (no patch of HUB). Where the account can still write them (root, a filesystem that ignores modes) HUB's refusal is the expected outcome:
 the test says so and passes on that."""
 
@@ -43,7 +43,7 @@ class EndToEnd(unittest.TestCase):
             (self.folder / "adapters" / name).write_text((HUB / "examples" / "adapters" / name).read_text())
         (self.folder / "adapters" / "adapters.toml").write_text(
             '[act.containment]\ncommand = ["python3", "./standin.py", "--config", "./containment.json"]\nseconds = 20\n\n'            # no stand_in mark: REAL
-            f'[verify.vouch]\ncommand = ["python3", {json.dumps(str(s.REPO / "bin" / "vouch"))}]\nseconds = 30\n')
+            f'[verify.vouch]\ncommand = [{json.dumps(sys.executable)}, {json.dumps(str(s.REPO / "bin" / "vouch"))}]\nseconds = 30\n')
         self.key = s.make_key(self.folder)
         (self.folder / "register" / "keys.toml").write_text(
             f'schema = "hub-keys/1"\n\n[[key]]\nid = "KEY-0001"\nprincipal = "person:owner"\nscheme = "ssh-sig"\npublic = "{s.public_line(self.key)}"\n')
