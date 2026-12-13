@@ -45,3 +45,5 @@ HUB calls it to prove that a person decided (HUB's `docs/part-19.md`). Revoked, 
 - `docs/testing.md`: what the tests make and cover
 
 Tests: `python3 -m unittest discover -s tests -t .`. Licence: Apache-2.0, see `LICENSE`.
+
+Before a push: `tools/check` (leak scan, copies, the suite); `tools/install-prepush-hook.sh` runs it on every push.
